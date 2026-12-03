@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>전기 2048</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="sky" aria-hidden="true"></div>
+
+  <!-- 시작 화면 -->
+  <section id="title" class="screen">
+    <div class="scene" aria-hidden="true"></div>
+    <p class="museum">NAJU ENERGY SCIENCE MUSEUM</p>
+    <div class="title-main">
+      <div class="title-ribbon">합칠수록 진화하는 에너지!</div>
+      <div class="title-logo-row">
+        <h1 class="logo" data-text="전기 2048" data-size="150"></h1>
+        <div class="mascot big" aria-hidden="true"></div>
+      </div>
+      <p class="title-sub">장작에서 핵융합까지, 같은 블록을 합쳐 새로운 에너지를 발견해요</p>
+      <div class="title-strip">
+        <span class="label">발견한 에너지</span>
+        <div class="chips" id="titleChips"></div>
+        <span class="count" id="titleCount">0 / 11</span>
+      </div>
+      <div class="title-btns">
+        <button type="button" class="btn yellow big2" id="btnStart">1인 게임</button>
+        <button type="button" class="btn big2" id="btnContinue" hidden>이어서 하기</button>
+        <button type="button" class="btn cyan big2" id="btnVersus">대결</button>
+        <button type="button" class="btn pink big2" id="btnTitleBook"><span class="ic" data-icon="bookWhite"></span>에너지 도감</button>
+      </div>
+      <p class="title-hint">방향키를 누르거나 화면을 밀어서 블록을 움직여요</p>
+    </div>
+  </section>
+
+  <!-- 게임 화면 -->
+  <section id="game" class="screen" hidden>
+    <div class="head-left">
+      <button type="button" class="pill-back" id="btnHome"><span class="ic" data-icon="chev"></span>처음으로</button>
+      <div class="logo" data-text="전기 2048" data-size="64"></div>
+    </div>
+    <div class="head-right">
+      <div class="bubble" id="bubble" aria-live="polite"></div>
+      <div class="mascot" aria-hidden="true"></div>
+    </div>
+
+    <div id="board">
+      <div class="cells" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div id="tiles"></div>
+    </div>
+
+    <div id="side">
+      <div class="scores">
+        <div class="score-card now"><div class="lab">점수</div><div class="val" id="score">0</div></div>
+        <div class="score-card best"><div class="lab">최고 점수</div><div class="val" id="best">0</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="top">
+          <div class="static-tile" id="bestTile"></div>
+          <div class="info">
+            <div class="cap">지금까지 만든 최고 에너지</div>
+            <div class="best-name" id="bestName">장작</div>
+            <div class="goal"><span class="lab">다음 목표</span><span class="txt" id="goal">2 두 개를 합치면?</span></div>
+          </div>
+        </div>
+        <div class="found">
+          <div class="found-head"><span class="t">발견한 에너지</span><span class="n" id="foundN">0 / 11</span></div>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn pink" id="btnBook"><span class="ic" data-icon="bookWhite"></span>에너지 도감</button>
+        <button type="button" class="btn kr" id="btnRestart"><span class="ic sm" data-icon="restart"></span>다시 시작</button>
+      </div>
+
+      <div class="foot">
+        <div class="hint"><span class="keys" data-icon="keys"></span><span>방향키나 화면 밀기로 블록을 움직여요</span></div>
+        <div class="carbon" id="carbon" hidden>
+          <span class="ic" data-icon="cloud"></span><span>탄소</span>
+          <span class="pips" id="pips"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 대결 화면: 사람 대 사람, 사람 대 AI (양쪽 판은 versus.js가 채웁니다) -->
+  <section id="versus" class="screen" hidden>
+    <div class="head-left">
+      <button type="button" class="pill-back" id="btnVsHome"><span class="ic" data-icon="chev"></span>처음으로</button>
+    </div>
+    <div class="logo vs-logo" data-text="전기 2048 대결" data-size="44"></div>
+    <div class="vs-badge" aria-hidden="true">VS</div>
+    <div class="vside" id="vs0"></div>
+    <div class="vside" id="vs1"></div>
+    <div class="vs-count" id="vsCount" hidden></div>
+  </section>
+
+  <!-- 도감 화면 -->
+  <section id="book" class="screen" hidden>
+    <div class="head-left">
+      <button type="button" class="pill-back" id="btnBookBack"><span class="ic" data-icon="chev"></span><span id="bookBackLabel">게임으로</span></button>
+      <div class="logo" data-text="에너지 도감" data-size="64"></div>
+    </div>
+    <div class="book-count"><span class="ic" data-icon="bookYellow"></span><span class="t">모은 에너지</span><span class="n" id="bookCount">0 / 11</span></div>
+
+    <div class="list">
+      <p class="cap">블록을 누르면 어떤 에너지인지 알 수 있어요</p>
+      <div class="grid" id="bookGrid"></div>
+      <p class="note">블록은 인류가 본격적으로 쓰기 시작한 순서대로 놓여 있어요.<br>나중에 나온 에너지가 무조건 더 좋다는 뜻은 아니에요!</p>
+    </div>
+    <button type="button" class="reset" id="btnReset">기록 지우기</button>
+
+    <div class="detail" id="bookDetail"></div>
+  </section>
+
+  <!-- 알림창 -->
+  <div id="modal" hidden>
+    <div class="dim"></div>
+    <div class="burst" aria-hidden="true"></div>
+    <div class="card" id="modalCard" role="dialog" aria-modal="true"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/versus.js"></script>
+</body>
+</html>
